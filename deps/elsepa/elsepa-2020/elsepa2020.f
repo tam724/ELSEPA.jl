@@ -150,7 +150,7 @@ C
 C
 C  ****  Path to the ELSEPA database
       CHARACTER*100 PATHE
-      PATHE='./database/'
+      COMMON /DATABASE_PATH/PATHE
 C
 C  ----  Mott DCS and spin polarization (point unscreened nucleus)
       IF(NELEC.EQ.0.AND.MNUCL.EQ.1) THEN
@@ -1155,7 +1155,7 @@ C
 C
 C  ****  Path to the ELSEPA database
       CHARACTER*100 PATHE
-      PATHE='./database/'
+      COMMON /DATABASE_PATH/PATHE
 C
       IF(IZ.LE.0) STOP 'EFIELD: Negative atomic number.'
       IF(IZ.GT.103) STOP 'EFIELD: Atomic number larger than 103.'
@@ -1877,7 +1877,7 @@ C
 C
 C  ****  Path to the ELSEPA database
       CHARACTER*100 PATHE
-      PATHE='./database/'
+      COMMON /DATABASE_PATH/PATHE
 C
       WRITE(IW,1000)
  1000 FORMAT(1X,'#',/1X,'# Subroutine HEBORN. Elastic scattering of ',
