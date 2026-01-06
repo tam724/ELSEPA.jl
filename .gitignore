@@ -1,1 +1,6 @@
 *.so
+*.log
+*.mod
+Manifest.toml
+*/Manifest.toml
+.vscode/*
