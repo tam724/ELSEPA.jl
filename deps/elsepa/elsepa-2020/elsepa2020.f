@@ -4385,11 +4385,14 @@ C  ****  Phase shifts and partial wave series coefficients.
       COMMON/CSA/CFL(NDM),CGL(NDM),CFM(NDM),CGM(NDM),NPHM,IZINF
       COMMON/CRMORU/CFMC(NPC),CGMC(NPC),DPC(NPC),DMC(NPC),
      1              CFC,CGC,RUTHC,WATSC,RK2,ERRFC,ERRGC,NPC1
+C  ****  Path to the DPWAI.dat file
+      CHARACTER*100 DPWAI_FILE
+      COMMON /DPWAI_FILE_PATH/DPWAI_FILE
 C
       CI=DCMPLX(0.0D0,1.0D0)
       ISUMP=0
 C
-      OPEN(98,FILE='dpwai.dat')
+      OPEN(98,FILE=DPWAI_FILE)
       WRITE(98,2000)
  2000 FORMAT(//2X,'**** Partial wave analysis (DPWAI0) ',
      1  42('*')/)

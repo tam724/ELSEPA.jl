@@ -12,3 +12,4 @@ Original source:
 # Patches
  - [elsepa2020.f](/deps/elsepa/elsepa-2020/elsepa2020.f): replace PATHE with a variable in COMMON, so we can set it at runtime
 - [elsepa2020.f](/deps/elsepa/elsepa-2020/elsepa2020.f): add IF guards to disable file output of `scfield.dat` and `scatamp.dat`
+- [elsepa2020.f](/deps/elsepa/elsepa-2020/elsepa2020.f): enable setting the `dpwai.dat` file path at runtime
