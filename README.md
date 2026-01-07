@@ -3,8 +3,10 @@
 This project provides a julia wrapper for `ELSEPA`–*Dirac partial-wave calculation of elastic scattering of electrons and positrons by atoms, positive ions and molecules* by F. Salvat, A. Jablonski and C. Powell.
 
 ## Installation
+To build the elsepa library, a Fortran compiler `gfortran` is required. 
 ```julia
-pkg> add TODO
+pkg> add https://github.com/tam724/ELSEPA.jl
+pkg> build Elsepa
 ```
 
 ## License
@@ -15,6 +17,6 @@ The original code of `ELSEPA` is licensed under **CC BY-NC 3.0**. You may use, m
 
 For modifications to the published code, see: [/deps/elsepa/README.md](/deps/elsepa/README.md)
 
-## Non-Commercial Use Only
+#### Non-Commercial Use Only
 By using or redistributing this project, you agree to comply with the **non-commercial restriction** of CC BY-NC 3.0.
 
