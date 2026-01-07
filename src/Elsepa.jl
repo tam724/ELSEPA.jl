@@ -1,5 +1,6 @@
 module Elsepa
 using Libdl
+using Interpolations
 
 include("globals.jl")
 include("init.jl")

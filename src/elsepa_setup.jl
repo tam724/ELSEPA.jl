@@ -196,3 +196,9 @@ function elsepa(E::ElsepaSetup, ev::Real, Z::Integer)
         ihef=Integer(E.hef),
         iw=6)
 end
+
+function differential_cross_section(res::DCSTAB_T)
+    return linear_interpolation(collect(res.TH[1:res.NTAB]), collect(res.DCST[1:res.NTAB]), extrapolation_bc=Reflect())
+end
+
+differential_cross_section(E::ElsepaSetup, ev::Real, Z::Integer) = differential_cross_section(elsepa(E, ev, Z))
