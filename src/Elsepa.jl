@@ -1,12 +1,12 @@
-module ELSEPA
+module Elsepa
 using Libdl
-    
+
 include("globals.jl")
 include("init.jl")
 include("wrapper.jl")
 
-include("elsepa.jl")
+include("elsepa_setup.jl")
 
 export elsepa, DCSTAB_T
 
-end # module ELSEPA
+end # module Elsepa

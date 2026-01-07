@@ -21,9 +21,8 @@ function __init__()
 
     # Set the database path in the library
     db_path = joinpath(@__DIR__, "..", "deps", "elsepa", "elsepa-2020", "database")
-    # Ensure it ends with / as required by Fortran code (concatenation)
-    if !endswith(db_path, "/")
-        db_path *= "/"
+    if !endswith(db_path, Base.Filesystem.path_separator)
+        db_path *= Base.Filesystem.path_separator
     end
     
     unsafe_store!(DATABASE_PATH_REF[], convert(DATABASE_PATH_T, db_path))

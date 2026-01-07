@@ -32,31 +32,26 @@ A `DCSTAB_T` struct containing the results:
 - `SPOL`: Spin polarization
 - `NTAB`: Number of angles
 """
-function _elsepa(
-    ielec::Integer = -1,
-    ev::Real = 100.0,
-    iz::Integer = 1,
-    nelec::Integer = -1,
-    mnucl::Integer = 3,
-    melec::Integer = 4,
-    mufin::Integer = 0,
-    rmuf::Real = -1.0,
-    vmol::Real = -1.0,
-    mexch::Integer = 1,
-    mcpol::Integer = 0,
-    vpola::Real = -1.0,
-    vpolb::Real = -1.0,
-    mabs::Integer = 0,
-    vabsa::Real = -1.0,
-    vabsd::Real = -1.0,
-    ihef::Integer = 1,
-    iw::Integer = 6
-    )
+function _elsepa(;
+    ielec::Integer,
+    ev::Real,
+    iz::Integer,
+    nelec::Integer,
+    mnucl::Integer,
+    melec::Integer,
+    mufin::Integer,
+    rmuf::Real,
+    vmol::Real,
+    mexch::Integer,
+    mcpol::Integer,
+    vpola::Real,
+    vpolb::Real,
+    mabs::Integer,
+    vabsa::Real,
+    vabsd::Real,
+    ihef::Integer,
+    iw::Integer)
 
-    # Defaults logic handling similar to elscata.f if needed,
-    # but here we pass directly what user gives.
-    # Note: nelec=-1 implies IZ in our wrapper logic below
-    
     _nelec = nelec < 0 ? iz : nelec
     
     # Prepare arguments as Ref for Fortran pass-by-reference
