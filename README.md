@@ -1,4 +1,4 @@
-# ELSEPA.jl
+# Elsepa.jl
 
 This project provides a julia wrapper for `ELSEPA`–*Dirac partial-wave calculation of elastic scattering of electrons and positrons by atoms, positive ions and molecules* by F. Salvat, A. Jablonski and C. Powell.
 
