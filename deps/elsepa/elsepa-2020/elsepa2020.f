@@ -119,7 +119,7 @@ C  ****  The parameter IWR defines the amount of information printed on
 C  output files:
 C  IWR>0 => the scattering potential is printed on file 'scfield.dat'.
 C  IWR>1 => the scattering amplitudes are printed on file 'scatamp.dat'.
-      PARAMETER (IWR=2)
+      PARAMETER (IWR=0)
 C
       PARAMETER (A0B2=A0B*A0B)
       PARAMETER (TREV=REV+REV)
@@ -840,6 +840,7 @@ C  ----  A Coulomb tail is appended to the potential table...
 C
       EEV=EV+ERE0*HREV
 C
+      IF(IWT.GT.1) THEN
       OPEN(99,FILE='scfield.dat')
       WRITE(99,3001)
  3001 FORMAT(1X,'#  Scattering field.',/1X,'#  All quantities in',
@@ -885,6 +886,7 @@ C
      1    IELEC*RVST(I),RVEX(I),RVPOL(I),RW(I),RHO
       ENDDO
       CLOSE(99)
+      ENDIF
 C
 C  ************  Partial-wave analysis.
 C
@@ -1036,6 +1038,7 @@ C
 C
 C  ****  Scattering amplitudes.
 C
+      IF(IWT.GT.1) THEN
       OPEN(99,FILE='scatamp.dat')
       WRITE(99,'(1X,''#  Scattering amplitudes (in cm)'',
      1  6X,''MU=(1-cos(TH))/2'')')
@@ -1064,6 +1067,7 @@ C
       ENDDO
  3013 FORMAT(1X,1P,E10.3,E13.5,4E13.5)
       CLOSE(99)
+      ENDIF
 C
       RETURN
       END
