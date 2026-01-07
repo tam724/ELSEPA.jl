@@ -1,11 +1,13 @@
-function Base.convert(::Type{DATABASE_PATH_T}, path::String)
+function Base.convert(::Type{FILEPATH_T}, path::String)
     if length(path) > 100
         error("Elsepa only allows database pathlength of 100")
     end
     # Fortran CHARACTER expects trailing spaces, not NUL bytes.
     buf = ntuple(i -> i <= length(path) ? Cchar(path[i]) : Cchar(' '), 100)
-    return DATABASE_PATH_T(buf)
+    return FILEPATH_T(buf)
 end
+
+null_device() = Sys.iswindows() ? "NUL" : "/dev/null"
 
 function __init__()
     # Load library at runtime
@@ -16,8 +18,7 @@ function __init__()
     dcstab_ptr = cglobal(dlsym(handle, :dcstab_), DCSTAB_T)
     DCSTAB_PTR_REF[] = dcstab_ptr
     
-    database_path_ptr = cglobal(dlsym(handle, :database_path_), DATABASE_PATH_T)
-    DATABASE_PATH_REF[] = database_path_ptr
+    database_path_ptr = cglobal(dlsym(handle, :database_path_), FILEPATH_T)
 
     # Set the database path in the library
     db_path = joinpath(@__DIR__, "..", "deps", "elsepa", "elsepa-2020", "database")
@@ -25,6 +26,10 @@ function __init__()
         db_path *= Base.Filesystem.path_separator
     end
     
-    unsafe_store!(DATABASE_PATH_REF[], convert(DATABASE_PATH_T, db_path))
+    unsafe_store!(database_path_ptr, convert(FILEPATH_T, db_path))
+
+    dpwai_path_ptr = cglobal(dlsym(handle, :dpwai_file_path_), FILEPATH_T)
+    unsafe_store!(dpwai_path_ptr, convert(FILEPATH_T, null_device()))
+
     return
 end

@@ -164,7 +164,6 @@ High-energy factorization flag.
 """
 @enum IHEF NO_HEF=0 HEF_SCREENING=1 HEF_MOTT_BORN=2
 
-
 @kwdef struct ElsepaSetup
     ielec::IELEC=ELECTRON
     mnucl::MNUCL=FERMI_DISTRIBUTION

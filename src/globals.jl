@@ -1,8 +1,8 @@
 
 const LIB_PATH = joinpath(@__DIR__, "..", "deps", "libelsepa.$(Libdl.dlext)")
 
-struct DATABASE_PATH_T
-    PATHE::NTuple{100, Cchar}
+struct FILEPATH_T
+    PATH::NTuple{100, Cchar}
 end
 
 const NGT = 650
@@ -29,4 +29,3 @@ end
 # Global references to hold runtime pointers
 const LIB_HANDLE_REF = Ref{Ptr{Cvoid}}(C_NULL)
 const DCSTAB_PTR_REF = Ref{Ptr{DCSTAB_T}}(C_NULL)
-const DATABASE_PATH_REF = Ref{Ptr{DATABASE_PATH_T}}(C_NULL)
